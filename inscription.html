@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription Technicien - Burkina Faso</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;margin:0;padding:0}
+body{min-height:100vh;color:#333;background:#000;overflow-x:hidden;}
+.container{width:100%;background:rgba(24,21,21,0.95);padding:30px 50px;}
+header{background:linear-gradient(135deg,#c1121f,#fcd116,#006b3f);color:#000;text-align:center;padding:55px 20px;}
+header h1{font-size:36px;margin-bottom:15px}
+header p{font-size:20px;margin-bottom:10px}
+header .steps{font-size:16px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;margin:45px 0;text-align:center;}
+.stat{background:#f1bebe;border-radius:18px;padding:30px 20px;box-shadow:0 10px 25px rgba(0,0,0,.15);}
+.stat h3{font-size:38px;color:#c1121f;margin-bottom:8px;}
+.stat p{font-size:15px;color:#006b3f;font-weight:700;}
+.advantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin:40px 0;}
+.advantage{background:linear-gradient(135deg,#f0fdf4,#fff);border-left:6px solid #006b3f;padding:26px 22px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.1);}
+.advantage h4{font-size:18px;margin-bottom:8px;color:#c1121f;}
+.advantage p{font-size:14px;color:#374151;}
+h2{font-size:22px;margin:35px 0 15px;border-left:5px solid #006b3f;padding-left:12px;color:#c1121f;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+label{font-size:14px;margin-bottom:6px;display:block;font-weight:700;color:#006b3f;}
+input,select{width:100%;padding:14px;border:1px solid #ffffff;border-radius:10px;font-size:15px;background:#eff149;}
+input:focus,select:focus{outline:none;border-color:#c1121f;}
+small{font-size:12px;color:#374151;}
+.file{border:2px dashed #006b3f;padding:25px;text-align:center;border-radius:14px;background:#f0fdf4;}
+.actions{margin-top:40px;display:flex;flex-direction:column;gap:14px;}
+button{background:linear-gradient(45deg,#c1121f,#fcd116,#006b3f);background-size:300% 300%;color:#fff;border:none;padding:18px;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(0,107,63,.4);animation:gradientBF 3s ease infinite;transition:transform .2s;position:relative;}
+button:hover{transform:scale(1.05)}
+@keyframes gradientBF{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%;}}
+.login{text-align:center;font-size:15px;}
+.login a{color:#c1121f;text-decoration:none;font-weight:bold;}
+footer{background:#020617;color:#cbd5e1;padding:35px;text-align:center;font-size:14px;margin-top:50px;}
+footer a{color:#fcd116;text-decoration:none;margin:0 10px;}
+@media(max-width:768px){header h1{font-size:28px}header p{font-size:18px}.container{padding:20px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>🇧🇫 La plus grande plateforme de techniciens au Burkina Faso</h1>
+  <p>Recevez plus de clients et développez votre activité</p>
+  <div class="steps">Inscription gratuite • Rapide • Professionnelle</div>
+</header>
+
+<section class="stats">
+  <div class="stat"><h3>+500</h3><p>Techniciens inscrits</p></div>
+  <div class="stat"><h3>+2000</h3><p>Clients satisfaits</p></div>
+  <div class="stat"><h3>20+</h3><p>Villes couvertes au BF</p></div>
+</section>
+
+<section>
+  <h2>Pourquoi rejoindre la plateforme ?</h2>
+  <div class="advantages">
+    <div class="advantage"><h4>📈 Plus de clients</h4><p>Des demandes réelles près de chez vous.</p></div>
+    <div class="advantage"><h4>⏱️ Gain de temps</h4><p>La plateforme travaille pour vous.</p></div>
+    <div class="advantage"><h4>🛡️ Profil professionnel</h4><p>Inspirez confiance aux clients.</p></div>
+    <div class="advantage"><h4>📍 Visibilité locale</h4><p>Apparaissez dans votre ville.</p></div>
+  </div>
+</section>
+
+<form id="signupForm">
+
+<h2>Informations personnelles</h2>
+<div class="grid">
+  <div><label>👤 Nom complet</label><input type="text" id="fullName" required></div>
+  <div><label>📞 Téléphone (WhatsApp)</label><input type="tel" id="phone" required></div>
+  <div><label>✉️ Email</label><input type="email" id="email"></div>
+  <div><label>📍 Ville / Quartier</label><input type="text" id="city" required></div>
+</div>
+
+<h2>Informations professionnelles</h2>
+<div class="grid">
+  <div>
+    <label>🛠️ Métier</label>
+    <input list="metiers" id="job" required>
+    <datalist id="metiers">
+      <option>Électricien</option>
+      <option>Plombier</option>
+      <option>Maçon</option>
+      <option>Soudeur</option>
+      <option>Mécanicien</option>
+      <option>Menuisier</option>
+      <option>Technicien solaire</option>
+      <option>Informaticien</option>
+    </datalist>
+  </div>
+
+  <div>
+    <label>🎓 Niveau d'étude / Diplôme</label>
+    <select id="degree" required>
+      <option value="">-- Sélectionner --</option>
+      <option>Auto-Formation</option>
+      <option>CEP</option>
+      <option>BEPC</option>
+      <option>BEP</option>
+      <option>CAP</option>
+      <option>BT - Brevet de Technicien</option>
+      <option>F1 (Électricité)</option>
+      <option>F2 (Mécanique générale)</option>
+      <option>F3 (Électrotechnique)</option>
+      <option>F4 (Génie civil)</option>
+      <option>Bac Professionnel</option>
+      <option>Bac Technique</option>
+      <option>BTS / DUT</option>
+      <option>Licence professionnelle</option>
+      <option>Ingénieur</option>
+      <option>Autre (préciser)</option>
+    </select>
+    <small>🎓 Les diplômes techniques sont fortement valorisés</small>
+  </div>
+
+  <div>
+    <label>⏱️ Années d'expérience</label>
+    <select id="experience">
+      <option>0 - 1 an</option>
+      <option>1 - 3 ans</option>
+      <option>3 - 5 ans</option>
+      <option>+5 ans</option>
+    </select>
+  </div>
+</div>
+
+<h2>Justificatif (optionnel)</h2>
+<div class="file">
+  Ajouter diplôme ou certificat<br><br>
+  <input type="file" id="certificate">
+</div>
+
+<h2>Sécurité</h2>
+<div class="grid">
+  <div><label>🔒 Mot de passe</label><input type="password" id="password" required></div>
+  <div><label>🔒 Confirmation</label><input type="password" id="confirmPassword" required></div>
+</div>
+
+<div class="actions">
+  <button type="submit">Créer mon compte</button>
+  <div class="login">Déjà inscrit ? <a href="connexion.html">Se connecter</a></div>
+</div>
+
+</form>
+
+<footer>
+  © 2025 • Plateforme des techniciens du Burkina Faso 🇧🇫  
+  <br>
+  <a href="#">Conditions</a> | <a href="#">Confidentialité</a> | <a href="#">Contact</a>
+</footer>
+
+</div>
+
+<script>
+// Gestion de l'inscription et stockage local
+const signupForm = document.getElementById('signupForm');
+
+signupForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const fullName = document.getElementById('fullName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const job = document.getElementById('job').value.trim();
+  const degree = document.getElementById('degree').value;
+  const experience = document.getElementById('experience').value;
+  const password = document.getElementById('password').value.trim();
+  const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+  if(password !== confirmPassword){
+    alert("Les mots de passe ne correspondent pas !");
+    return;
+  }
+
+  let technicians = JSON.parse(localStorage.getItem('technicians')) || [];
+  const exists = technicians.find(t => t.phone === phone);
+  if(exists){
+    alert("Un compte avec ce numéro existe déjà !");
+    return;
+  }
+
+  const newTech = {fullName, phone, email, city, job, degree, experience, password};
+  technicians.push(newTech);
+  localStorage.setItem('technicians', JSON.stringify(technicians));
+  localStorage.setItem('currentTechnician', JSON.stringify(newTech));
+
+  alert("Inscription réussie !");
+  window.location.href = "dashboard.html"; // Redirection vers le dashboard
+});
+</script>
+
+</body>
+</html>

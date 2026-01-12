@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trouver un technicien près de chez vous</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;transition:all 0.3s ease;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#2b2b2b;
+  line-height:1.6;
+}
+
+/* HEADER */
+header{
+  position:absolute;
+  top:0;right:0;
+  padding:25px 8%;
+  width:100%;
+  display:flex;
+  justify-content:flex-end;
+  gap:15px;
+  z-index:10;
+  flex-wrap:wrap;
+}
+header a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  padding:8px 18px;
+  border-radius:20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+header a::before{
+  content:'';
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background:rgba(255,255,255,0.2);
+  transform: scaleX(0);
+  transform-origin:left;
+  transition: transform 0.3s ease;
+  border-radius:20px;
+}
+header a:hover::before{
+  transform: scaleX(1);
+}
+header a.inscription{
+  background:#ff1717;
+}
+header a.connexion{
+  background:rgba(83, 255, 4, 0.5);
+}
+
+/* HERO */
+.hero{
+  min-height:10vh;
+  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+  url('https://us.123rf.com/450wm/juan35mm/juan35mm1503/juan35mm150300112/37715295-burkina-faso-manteau-carte-drapeau.jpg?ver=6');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  padding:60px 8%;
+  color:#fff;
+}
+.hero-content{
+  max-width:700px;
+  margin:0 auto;       /* centre horizontalement */
+  text-align:center;   /* centre le texte à l'intérieur */
+}
+.hero h1{font-size:2rem;font-weight:600;margin-bottom:20px; opacity:0; animation:fadeIn 1s forwards 0.2s;}
+.hero p{font-size:1rem;margin-bottom:14px; opacity:0; animation:fadeIn 1s forwards 0.5s;}
+.hero button{
+  margin-top:30px;
+  background:#ff2e2e;
+  border:none;
+  padding:12px 28px;
+  font-size:1rem;
+  border-radius:40px;
+  cursor:pointer;
+  color:#fff;
+  transition: all 0.3s ease;
+  opacity:0; animation:fadeIn 1s forwards 0.8s;
+  position: relative;
+  overflow: hidden;
+}
+.hero button::before{
+  content:'';
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background:rgba(255,255,255,0.2);
+  transform: scaleX(0);
+  transform-origin:left;
+  transition: transform 0.3s ease;
+  border-radius:40px;
+}
+.hero button:hover::before{
+  transform: scaleX(1);
+}
+.hero button:hover{
+  transform: translateY(-4px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* SECTIONS */
+section{padding:60px 8%}
+.section-light{background:#f6f4f1}
+.section-title{font-size:1.5rem;margin-bottom:25px;font-weight:600; opacity:0; animation:fadeIn 1s forwards;}
+
+/* SERVICES */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+}
+.service{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+  transition: all 0.3s ease;
+}
+.service img{width:100%;border-radius:12px;margin-bottom:12px}
+.service h3{margin-bottom:8px;font-size:1.1rem}
+.service:hover{
+  transform: translateY(-5px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* MAP */
+.map-section svg{max-width:100%; height:auto;}
+.city-dot{cursor:pointer; transition: all 0.3s ease;}
+.city-dot:hover{fill:#fff; r:10;}
+
+/* TESTIMONIAL */
+.testimonial{
+  max-width:100%;
+  margin:auto;
+  font-style:italic;
+  text-align:center;
+  font-size:1rem;
+  opacity:0;
+  animation:fadeIn 1s forwards 0.3s;
+}
+
+/* FINAL CTA */
+.cta{
+  text-align:center;
+}
+.cta button{
+  background:#ff3c3c;
+  color:#fff;
+  border:none;
+  padding:14px 28px;
+  border-radius:40px;
+  font-size:1rem;
+  cursor:pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.cta button::before{
+  content:'';
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background:rgba(255,255,255,0.2);
+  transform: scaleX(0);
+  transform-origin:left;
+  transition: transform 0.3s ease;
+  border-radius:40px;
+}
+.cta button:hover::before{
+  transform: scaleX(1);
+}
+.cta button:hover{
+  transform: translateY(-4px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* FOOTER */
+footer{
+  background:#1f1f1f;
+  color:#fff;
+  padding:30px 8%;
+  text-align:center;
+  font-size:1rem;
+  border-radius:12px;
+}
+footer a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:10px 24px;
+  background:#c0b33b;
+  border-radius:30px;
+  display:inline-block;
+  margin-top:10px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+footer a::before{
+  content:'';
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background:rgba(255,255,255,0.2);
+  transform: scaleX(0);
+  transform-origin:left;
+  transition: transform 0.3s ease;
+  border-radius:30px;
+}
+footer a:hover::before{
+  transform: scaleX(1);
+}
+footer a:hover{
+  transform: translateY(-3px);
+  box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Animations */
+@keyframes fadeIn{
+  to { opacity:1; }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:1024px){
+  .hero h1{font-size:1.8rem;}
+  .hero p{font-size:0.95rem;}
+  section{padding:50px 5%;}
+  .section-title{font-size:1.4rem;}
+}
+@media(max-width:768px){
+  header{padding:12px 15px; justify-content:center; gap:10px;}
+  .hero{padding:80px 15px;}
+  .hero-content{max-width:100%;}
+  .hero h1{font-size:1.5rem;}
+  .hero p{font-size:0.9rem;}
+  .hero button{padding:10px 22px; font-size:0.95rem;}
+  .services{grid-template-columns:1fr; gap:15px;}
+  .service{padding:15px;}
+  .cta button{padding:12px 24px; font-size:0.95rem;}
+}
+.map-section{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.map-section svg{
+  max-width:600px;   /* 👈 taille idéale PC */
+  width:100%;
+  height:auto;
+}@media (min-width: 1024px){
+  .hero{
+    min-height:100vh;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+  }
+}
+/* === CARTE BF : TAILLE MAÎTRISÉE === */
+.map-section{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.bf-map{
+  width: 100px;
+  max-width:420px;   /* 👈 taille idéale PC */
+  height:auto;
+}
+
+/* encore plus petit sur très grands écrans */
+@media(min-width:1400px){
+  .bf-map{
+    max-width:380px;
+  }
+}
+header{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:10;
+}
+
+.header-actions{
+  display:flex;
+  gap:15px;
+}
+
+.logo{
+  font-size:1.5rem;
+  font-weight:500;
+  color:#fff;
+}
+
+.logo .tech{
+  color:#ff1c1c;
+}
+
+.logo .bf{
+  color:#fcd116; /* jaune BF */
+}
+/* ===== HEADER MOBILE ===== */
+@media (max-width: 768px) {
+  header{
+    padding:15px 6%;
+  }
+
+  .logo{
+    font-size:1.2rem;
+  }
+
+  .header-actions{
+    gap:10px;
+  }
+
+  .header-actions a{
+    font-size:0.85rem;
+    padding:6px 10px;
+  }
+}
+
+/* très petits écrans */
+@media (max-width: 480px) {
+  header{
+    padding:12px 5%;
+  }
+
+  .logo{
+    font-size:1.1rem;
+  }
+
+  .header-actions a{
+    font-size:0.8rem;
+    padding:5px 8px;
+  }
+}
+/* === LOGO DYNAMIQUE TECHBF === */
+.logo{
+  padding:6px 16px;
+  border-radius:30px;
+  border:2px solid rgba(255,255,255,0.5);
+  box-shadow:0 0 10px rgba(255,255,255,0.4);
+  background:rgba(0,0,0,0.25);
+  animation:logoGlow 4s infinite ease-in-out;
+}
+
+@keyframes logoGlow{
+  0%{box-shadow:0 0 10px rgba(255,255,255,0.3)}
+  50%{box-shadow:0 0 18px rgba(255,255,255,0.7)}
+  100%{box-shadow:0 0 10px rgba(255,255,255,0.3)}
+}
+.map-card{
+  max-width:700px;
+  margin:0 auto;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+}
+
+.map-card img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="tech">Tech</span><span class="bf">BF</span>
+  </div>
+
+  <div class="header-actions">
+    <a href="connexion.html" class="connexion">Connexion</a>
+    <a href="inscription.html" class="inscription">Inscription</a>
+  </div>
+</header>
+
+
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Vous êtes client à la recherche d’un technicien qualifié pour vos besoins de services techniques ?  
+Ou vous êtes technicien et vous souhaitez proposer vos compétences à une large clientèle ?</h1>
+    <p>On appelle partout. On ne sait pas à qui faire confiance. Et le travail attend.TechBF est là pour faciliter la mise en relation, la communication et le suivi des prestations, en toute simplicité.</p>
+    <a href="Trouver un technicien.html"><button>Trouver un technicien près de moi</button></a>
+  </div>
+</div>
+<!-- SOLUTION -->
+<section>
+  <h2 class="section-title">Une solution simple et rassurante</h2>
+  <p>Ici, tu peux trouver des techniciens locaux, proches de chez toi, prêts à intervenir. Des gens qui travaillent vraiment. Pas des contacts au hasard.</p>
+</section>
+
+<!-- SERVICES -->
+<section class="section-light">
+  <h2 class="section-title">Des problèmes courants. Des solutions concrètes.</h2>
+  <div class="services">
+    <div class="service">
+      <img src="https://img.freepik.com/photos-premium/electricien-afro-americain-souriant-tenant-fils-dans-chapeau-dur-concept-travail-commerce-qualifie-service-amical-equipement-securite-entretien-electrique-isole-fond-blanc_981050-34998.jpg?semt=ais_hybrid&w=740&q=80" alt="Électricien au travail">
+      <h3>Électricien</h3>
+      <p>Coupure, installation, dépannage, solaire</p>
+    </div>
+    <div class="service">
+      <img src="https://media.gettyimages.com/id/171316066/fr/photo/gros-plan-de-main-en-r%C3%A9paration-de-plombier-travaillant-sur-l%C3%A9vier.jpg?s=612x612&w=0&k=20&c=Z0N3aOKVJDSEcSkdUvt3Iq_CPfTlB3r6C15eVMaEvuw=" alt="Plombier au travail">
+      <h3>Plombier</h3>
+      <p>Fuite, toilettes, eau, sanitaires</p>
+    </div>
+    <div class="service">
+      <img src="https://media.istockphoto.com/id/1244947026/fr/photo/main-de-ciment-de-pl%C3%A2trage-de-travailleur-au-mur-pour-la-maison-de-construction.jpg?s=612x612&w=0&k=20&c=0LmQSquOC3LR9OAB6z4OVlxtewjHAX0xVxNePtWcgYY=" alt="Maçon sur chantier">
+      <h3>Maçon</h3>
+      <p>Construction, réparation, rénovation</p>
+    </div>
+    <div class="service">
+      <img src="https://static.vecteezy.com/ti/photos-gratuite/t2/24158350-soudage-soudeur-soudure-homme-lagraphie-ai-generatif-photo.jpg" alt="Soudeur au travail">
+      <h3>Soudeur</h3>
+      <p>Portes, grilles, métal, chantiers</p>
+    </div>
+  </div>
+</section>
+
+<section class="map-section" style="padding:60px 8%; background:#ffffff; text-align:center;">
+  <h2 style="font-size:1.8rem; margin-bottom:30px; font-weight:600;">Carte du Burkina Faso 🇧🇫</h2>
+
+  <section class="map-section" style="padding:60px 8%; text-align:center;background:#ffffff;">
+  
+
+  <div class="map-card">
+    <img src="https://www.mappemonde.net/wp-content/uploads/2021/02/burkina-faso-1.jpg" alt="Carte du Burkina Faso">
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta section-light">
+  <p>Tu choisis un technicien, tu le contactes, le travail se fait.</p>
+  <br>
+  <a href="Trouver un technicien.html"><button>Trouver un technicien maintenant</button></a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Tu es technicien ?</p>
+  <a href="inscription.html">Créer un profil</a>
+</footer>
+
+</body>
+</html>

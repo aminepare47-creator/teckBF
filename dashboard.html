@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Technicien - Burkina Faso</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;margin:0;padding:0}
+body{min-height:100vh;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;padding:20px;}
+header{width:100%;text-align:center;background:linear-gradient(135deg,#c1121f,#fcd116,#006b3f);padding:40px 20px;border-radius:12px;margin-bottom:30px;}
+header h1{font-size:32px;margin-bottom:10px;}
+header p{font-size:18px;}
+.container{width:100%;max-width:900px;background:rgba(24,21,21,0.95);padding:30px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);}
+.section{margin-bottom:25px;}
+.section h2{color:#c1121f;margin-bottom:15px;border-left:5px solid #006b3f;padding-left:10px;}
+.section p{font-size:16px;margin-bottom:8px;color:#f0f0f0;}
+button{background:linear-gradient(45deg,#c1121f,#fcd116,#006b3f);background-size:300% 300%;color:#fff;border:none;padding:12px 25px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,107,63,.4);animation:gradientBF 3s ease infinite;transition:transform .2s;margin-top:10px;}
+button:hover{transform:scale(1.05);}
+@keyframes gradientBF{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇧🇫 Tableau de bord</h1>
+  <p>Bienvenue sur votre espace technicien</p>
+</header>
+
+<div class="container">
+  <div class="section">
+    <h2>Informations personnelles</h2>
+    <p><strong>Nom complet:</strong> <span id="displayName"></span></p>
+    <p><strong>Téléphone:</strong> <span id="displayPhone"></span></p>
+    <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+    <p><strong>Ville / Quartier:</strong> <span id="displayCity"></span></p>
+  </div>
+
+  <div class="section">
+    <h2>Informations professionnelles</h2>
+    <p><strong>Métier:</strong> <span id="displayJob"></span></p>
+    <p><strong>Niveau d'étude / Diplôme:</strong> <span id="displayDegree"></span></p>
+    <p><strong>Années d'expérience:</strong> <span id="displayExperience"></span></p>
+  </div>
+
+  <button id="logoutBtn">Se déconnecter</button>
+</div>
+
+<script>
+// Récupère le technicien connecté
+const currentTech = JSON.parse(localStorage.getItem('currentTechnician'));
+
+if(!currentTech){
+  // Si pas de technicien connecté, redirige vers la connexion
+  window.location.href = "connexion.html";
+} else {
+  document.getElementById('displayName').textContent = currentTech.fullName;
+  document.getElementById('displayPhone').textContent = currentTech.phone;
+  document.getElementById('displayEmail').textContent = currentTech.email || "-";
+  document.getElementById('displayCity').textContent = currentTech.city;
+  document.getElementById('displayJob').textContent = currentTech.job;
+  document.getElementById('displayDegree').textContent = currentTech.degree;
+  document.getElementById('displayExperience').textContent = currentTech.experience;
+}
+
+// Déconnexion
+document.getElementById('logoutBtn').addEventListener('click', function(){
+  localStorage.removeItem('currentTechnician');
+  window.location.href = "connexion.html";
+});
+</script>
+
+</body>
+</html>

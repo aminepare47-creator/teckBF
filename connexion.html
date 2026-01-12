@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion Technicien - Burkina Faso</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;margin:0;padding:0}
+body{min-height:100vh;background:#000;color:#333;display:flex;justify-content:center;align-items:center;}
+.container{width:600px;background:rgba(255,255,255,0.95);padding:50px;border-radius:16px;box-shadow:0 15px 40px rgba(0,0,0,.25);}
+header{text-align:center;margin-bottom:30px;}
+header h1{font-size:36px;color:#c1121f;margin-bottom:12px;}
+header p{font-size:18px;color:#006b3f;}
+label{display:block;font-weight:700;margin-bottom:6px;color:#006b3f;}
+input[type="tel"], input[type="password"]{width:100%;padding:16px;border:1px solid #d1d5db;border-radius:10px;font-size:16px;margin-bottom:12px;background:#f9fafb;}
+input:focus{outline:none;border-color:#c1121f;}
+.checkbox-container{display:flex;align-items:center;margin-bottom:20px;}
+.checkbox-container input[type="checkbox"]{margin-right:10px;}
+.error-message{color:#c1121f;font-weight:700;margin-bottom:10px;display:none;}
+button{width:100%;background:linear-gradient(45deg,#c1121f,#fcd116,#006b3f);background-size:300% 300%;color:#fff;border:none;padding:18px;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(0,107,63,.4);animation:gradientBF 3s ease infinite;transition:transform .2s;position:relative;}
+button:hover{transform:scale(1.05)}
+.loader{border:3px solid #f3f3f3;border-top:3px solid #006b3f;border-radius:50%;width:18px;height:18px;animation:spin 1s linear infinite;position:absolute;right:16px;top:50%;transform:translateY(-50%);display:none;}
+@keyframes spin{0%{transform:translateY(-50%) rotate(0deg);}100%{transform:translateY(-50%) rotate(360deg);}}
+@keyframes gradientBF{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%;}}
+.links{margin-top:15px;text-align:center;font-size:15px;}
+.links a{color:#c1121f;font-weight:bold;text-decoration:none;margin:0 5px;}
+footer{text-align:center;font-size:14px;margin-top:30px;color:#cbd5e1;}
+@media(max-width:700px){.container{width:90%;padding:30px}header h1{font-size:28px}header p{font-size:16px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+<header>
+  <h1>🇧🇫 Connexion Technicien</h1>
+  <p>Connectez-vous pour gérer votre profil et vos clients</p>
+</header>
+
+<form id="loginForm">
+  <div class="error-message" id="errorMsg">Numéro ou mot de passe incorrect</div>
+
+  <label>📞 Téléphone (WhatsApp)</label>
+  <input type="tel" id="phone" placeholder="+226 XX XX XX XX" required>
+
+  <label>🔒 Mot de passe</label>
+  <input type="password" id="password" placeholder="Votre mot de passe" required>
+
+  <div class="checkbox-container">
+    <input type="checkbox" id="rememberMe">
+    <label for="rememberMe">Se souvenir de moi</label>
+  </div>
+
+  <button type="submit">Se connecter
+    <div class="loader" id="loader"></div>
+  </button>
+
+  <div class="links">
+    <span>Pas encore inscrit ? <a href="index.html">Créer un compte</a></span><br>
+    <span><a href="#">Mot de passe oublié ?</a></span>
+  </div>
+</form>
+
+<footer>
+  © 2025 • Plateforme des techniciens du Burkina Faso 🇧🇫
+</footer>
+</div>
+
+<script>
+const form = document.getElementById('loginForm');
+const loader = document.getElementById('loader');
+const errorMsg = document.getElementById('errorMsg');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  errorMsg.style.display = 'none';
+  loader.style.display = 'block';
+
+  setTimeout(() => {
+    loader.style.display = 'none';
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    // Vérification via localStorage (simulé)
+    const technicians = JSON.parse(localStorage.getItem('technicians')) || [];
+    const user = technicians.find(t => t.phone === phone && t.password === password);
+
+    if(user){
+      // Stocke l'utilisateur connecté
+      localStorage.setItem('currentTechnician', JSON.stringify(user));
+      window.location.href = "dashboard.html"; // redirection vers le dashboard
+    } else {
+      errorMsg.style.display = 'block';
+    }
+  },2000);
+});
+</script>
+
+</body>
+</html>
